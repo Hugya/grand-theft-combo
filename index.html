@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -68,6 +68,10 @@ body.desk.playing{cursor:none}
 .els span{border:1px solid #444;padding:5px 10px;font-weight:600;font-size:16px;letter-spacing:.05em}
 .ctrl{font-size:17px;color:#bbb;line-height:1.7}
 .ctrl b{color:#fff}
+.langs{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.langs button{background:none;border:1px solid #333;color:#aaa;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;min-height:44px;cursor:pointer;text-align:left}
+.langs button:hover,.langs button:focus-visible{border-color:#fff;color:#fff;outline:none}
+.langs button.on{border-color:#ff2d87;color:#fff;background:rgba(255,45,135,.12)}
 .keys{display:grid;gap:9px;text-align:left;max-width:440px;margin:0 auto}
 .keys div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:12px}
 .keys span{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-end;color:#888;font-size:15px}
@@ -109,50 +113,157 @@ body.desk #intro .keys{margin:0}
 <canvas id="c"></canvas>
 <div id="wasted"><span></span></div>
 <div id="topbtns"><button id="bPause" title="Pause (P)">⏸</button></div>
-<div id="touch"><div id="joyHint">glisse<br>pour bouger</div><div id="joyBase"><div id="joyKnob"></div></div><button class="tb" id="tRadio">📻</button><button class="tb" id="tBrake">FREIN</button><button class="tb" id="tAct">💥</button></div>
+<div id="touch"><div id="joyHint" data-i18n-html="joyHint">swipe<br>to move</div><div id="joyBase"><div id="joyKnob"></div></div><button class="tb" id="tRadio">📻</button><button class="tb" id="tBrake" data-i18n="brakeBtn">BRAKE</button><button class="tb" id="tAct">💥</button></div>
 
-<div id="splash" class="ov black"><div class="presents">Combo! présente</div>
+<div id="splash" class="ov black"><div class="presents" data-i18n="presents">Combo! presents</div>
   <div class="gtc"><span class="t1">GRAND THEFT</span><span class="t2">COMBO<i>!</i></span><span class="t3">GTC</span></div>
-  <div class="modes"><div class="lbl">Choisissez votre version</div>
-    <div class="row"><button id="mMob" data-m="mobile">📱 Version mobile</button><button id="mDesk" data-m="desktop">🖥️ Version desktop</button></div>
-    <div class="kh" id="modeKh">Clavier : D desktop · M mobile</div></div></div>
+  <div class="modes"><div class="lbl" data-i18n="chooseVersion">Choose your version</div>
+    <div class="row"><button id="mMob" data-m="mobile" data-i18n="verMobile">📱 Mobile version</button><button id="mDesk" data-m="desktop" data-i18n="verDesktop">🖥️ Desktop version</button></div>
+    <div class="kh" id="modeKh" data-i18n="modeKh">Keyboard: D desktop · M mobile</div></div></div>
 
 <div id="intro" class="ov black hidden"><div class="menu">
   <div class="art"><img src="art.jpg" width="1376" height="768" alt="Illustration : un policier à lunettes parle dans sa radio devant sa voiture de patrouille, garée devant un diner à l'enseigne néon COMBO!">
 </div>
   <div class="gtc"><span class="t1">GRAND THEFT</span><span class="t2">COMBO<i>!</i></span></div>
-  <nav id="mnav"><button data-a="play" id="bStart" class="sel">Nouvelle partie</button><button data-a="story">L'histoire</button><button data-a="ctrl">Commandes</button></nav>
-  <div class="panel hidden" id="pStory"><h3>L'histoire</h3>
-    <p>Vous vous réveillez enfermé dans le coffre-fort de la Banque Centrale. Les 4 éléments de l'offre <b>COMBO!</b> ont été éparpillés en ville.</p>
+  <nav id="mnav"><button data-a="play" id="bStart" class="sel" data-i18n="menuPlay">New game</button><button data-a="story" data-i18n="menuStory">The story</button><button data-a="ctrl" data-i18n="menuCtrl">Controls</button><button data-a="lang" data-i18n="menuLang">Language</button></nav>
+  <div class="panel hidden" id="pStory"><h3 data-i18n="menuStory">The story</h3>
+    <p data-i18n-html="story1"></p>
     <div class="els" id="elList"></div>
-    <p>Faites sauter la porte, semez la police, volez des voitures, réunissez les 4 éléments… puis rejoignez l'<b>antenne COMBO!</b> pour accéder au réseau.</p>
-    <button class="big" data-back>Retour</button></div>
-  <div class="panel hidden" id="pCtrl"><h3>Commandes</h3><div class="ctrl" id="ctrlTxt"></div><button class="big" data-back>Retour</button></div>
+    <p data-i18n-html="story2"></p>
+    <button class="big" data-back data-i18n="back">Back</button></div>
+  <div class="panel hidden" id="pCtrl"><h3 data-i18n="menuCtrl">Controls</h3><div class="ctrl" id="ctrlTxt"></div><button class="big" data-back data-i18n="back">Back</button></div>
+  <div class="panel hidden" id="pLang"><h3 data-i18n="menuLang">Language</h3><div class="langs" id="langList"></div><button class="big" data-back data-i18n="back">Back</button></div>
 </div></div>
 
 <div id="over" class="ov hidden"><div class="card">
   <p class="logo" id="overTitle" style="display:none"></p>
   <div class="sub" id="overSub"></div>
   <div id="overStats"></div>
-  <button class="big" id="bRetry">REJOUER</button>
+  <button class="big" id="bRetry" data-i18n="retry">PLAY AGAIN</button>
 </div></div>
 
 <div id="win" class="ov hidden"><div class="card">
-  <p class="logo" style="font-size:clamp(36px,10vw,56px)">RÉSEAU COMBO!</p>
-  <div class="sub">ACCÈS DÉBLOQUÉ</div>
+  <p class="logo" style="font-size:clamp(36px,10vw,56px)" data-i18n="winTitle">COMBO! NETWORK</p>
+  <div class="sub" data-i18n="winSub">ACCESS GRANTED</div>
   <p id="winTxt"></p>
   <div id="winStats"></div>
-  <button class="big" id="bAgain">REJOUER</button>
+  <button class="big" id="bAgain" data-i18n="retry">PLAY AGAIN</button>
 </div></div>
 
 <div id="pause" class="ov hidden"><div class="card" style="text-align:center">
   <p class="logo" style="font-size:52px">PAUSE</p><div class="sub">Grand Theft Combo!</div>
-  <button class="big" id="bResume">REPRENDRE</button>
+  <button class="big" id="bResume" data-i18n="resume">RESUME</button>
 </div></div>
 
 <script>
 (()=>{
 'use strict';
+// ================== LANGUES ==================
+const LANGS=[{id:'en',flag:'🇬🇧',name:'English'},{id:'fr',flag:'🇫🇷',name:'Français'},{id:'es',flag:'🇪🇸',name:'Español'},{id:'pt',flag:'🇵🇹',name:'Português'},{id:'de',flag:'🇩🇪',name:'Deutsch'}];
+const I18N={
+en:{presents:'Combo! presents',chooseVersion:'Choose your version',verMobile:'📱 Mobile version',verDesktop:'🖥️ Desktop version',modeKh:'Keyboard: D desktop · M mobile',
+ menuPlay:'New game',menuStory:'The story',menuCtrl:'Controls',menuLang:'Language',back:'Back',
+ story1:'You wake up locked inside the vault of the Central Bank. The 4 elements of the <b>COMBO!</b> offer have been scattered across the city.',
+ story2:'Blow the door, lose the cops, steal cars, collect the 4 elements… then reach the <b>COMBO! antenna</b> to access the network.',
+ retry:'PLAY AGAIN',winTitle:'COMBO! NETWORK',winSub:'ACCESS GRANTED',winTxt:'{els}: everything is together. Welcome to the <b>COMBO!</b> network',resume:'RESUME',
+ joyHint:'swipe<br>to move',brakeBtn:'BRAKE',sElems:'COMBO! elements',sTime:'Time',sCars:'Cars stolen',sWanted:'Max wanted level',
+ policeComing:'🚨 The police are coming!',wantedUp:'WANTED LEVEL UP',heliComing:' · Helicopter inbound!',tanksComing:' · Tanks incoming!',heliSpawn:'🚁 Police helicopter!',
+ roofs:"On the rooftops! The cops can't follow you up here.",doorBlown:'💥 The door is blown! Slip away quietly…',findEls:'Find the 4 COMBO! elements hidden in the city',
+ carStolen:'Car stolen!',army:'🪖 The army is moving in!',hiddenAlley:"Hidden in the alley: the chopper can't see you",losing:'Losing the cops… ({n}★)',lost:'Cops lost! 😎',
+ goAntenna:'Head for the COMBO! ANTENNA 📡',locked:"You're locked in the vault!",fullNA:'Fullscreen unavailable here: use F11',
+ alertTheft:'🚨 Car theft reported! The police are coming',alertElem:'🚨 Alert: a COMBO! element has gone missing!',alertBump:'🚨 Reckless driving reported!',destroyed:'WRECKED!',
+ signal:'SIGNAL',antennaLbl:'ANTENNA',arrest:'⚠ ARREST',elemGot:'ELEMENT  COLLECTED  ·  {n} / 4',
+ move:'MOVE',action:'ACTION',brake:'BRAKE',radio:'RADIO',full:'Fullscreen',pause:'Pause',sound:'Sound',
+ hBlast:'ACTION: blow the vault door 💥',hApproach:'Walk up to the vault door',hDown:'ACTION: climb down the fire escape',hUp:'ACTION: climb the fire escape 🪜',hCar:'ACTION: take the car 🚗',hRoof:'The signal comes from above… find a fire escape',
+ cs1:'Combo City. Three in the morning.',cs2:'Someone stole the 4 elements of the COMBO! offer and hid them all over the city…',cs3:'Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Some of them up on the rooftops.',
+ cs4:'And you? Locked inside the vault of the Central Bank.',cs5:'Blow the door. Lose the cops. Access the COMBO! network.',csTitle:'THE NETWORK HEIST',skip:'ENTER TO SKIP ›',
+ radioOff:'📻 RADIO OFF',st0:'Street hip-hop',st1:'Trap rap',st2:"80s synth",st3:'Country & bluegrass',busted:'The police cornered you.',wasted:'You took too many hits.',bank:'CENTRAL BANK',
+ kMove:'Move · drive',kAction:'Action: door, get in / out of car, fire escapes',kBrake:'Handbrake',kRadio:'Radio (in a car, cycle to OFF)',kFull:'Fullscreen',kPause:'Pause',kMute:'Mute sound',
+ mCtrl:'<b>Joystick</b> (left side of the screen): walk / drive in that direction<br><b>Yellow button</b>: action (door, car, fire escapes)<br><b>BRAKE</b>: handbrake — drifts guaranteed<br><b>📻</b> (in a car, above the brake): change radio station, cycle to RADIO OFF to mute it',
+ artAlt:'Illustration: a cop in sunglasses talks into his radio next to his patrol car, parked outside a diner with a COMBO! neon sign',or:'or'},
+fr:{presents:'Combo! présente',chooseVersion:'Choisissez votre version',verMobile:'📱 Version mobile',verDesktop:'🖥️ Version desktop',modeKh:'Clavier : D desktop · M mobile',
+ menuPlay:'Nouvelle partie',menuStory:"L'histoire",menuCtrl:'Commandes',menuLang:'Langues',back:'Retour',
+ story1:"Vous vous réveillez enfermé dans le coffre-fort de la Banque Centrale. Les 4 éléments de l'offre <b>COMBO!</b> ont été éparpillés en ville.",
+ story2:"Faites sauter la porte, semez la police, volez des voitures, réunissez les 4 éléments… puis rejoignez l'<b>antenne COMBO!</b> pour accéder au réseau.",
+ retry:'REJOUER',winTitle:'RÉSEAU COMBO!',winSub:'ACCÈS DÉBLOQUÉ',winTxt:'{els} : tout est réuni. Bienvenue sur le réseau <b>COMBO!</b>',resume:'REPRENDRE',
+ joyHint:'glisse<br>pour bouger',brakeBtn:'FREIN',sElems:'Éléments COMBO!',sTime:'Temps',sCars:'Voitures volées',sWanted:'Recherche max',
+ policeComing:'🚨 La police arrive !',wantedUp:'RECHERCHE AUGMENTÉE',heliComing:' · Hélicoptère en approche !',tanksComing:' · Les tanks arrivent !',heliSpawn:'🚁 Hélicoptère de police !',
+ roofs:'Sur les toits ! Les flics ne vous suivront pas ici.',doorBlown:'💥 La porte a sauté ! Filez discrètement…',findEls:'Trouvez les 4 éléments COMBO! cachés en ville',
+ carStolen:'Voiture volée !',army:"🪖 L'armée entre en jeu !",hiddenAlley:"Caché dans la ruelle : l'hélico ne vous voit pas",losing:'Vous semez la police… ({n}★)',lost:'Police semée ! 😎',
+ goAntenna:"Foncez à l'ANTENNE COMBO! 📡",locked:'Vous êtes enfermé dans le coffre !',fullNA:'Plein écran indisponible ici : utilisez F11',
+ alertTheft:'🚨 Vol de voiture signalé ! La police arrive',alertElem:'🚨 Alerte : un élément COMBO! a disparu !',alertBump:'🚨 Conduite dangereuse signalée !',destroyed:'DÉTRUITE !',
+ signal:'SIGNAL',antennaLbl:'ANTENNE',arrest:'⚠ ARRESTATION',elemGot:'ÉLÉMENT  RÉCUPÉRÉ  ·  {n} / 4',
+ move:'SE DÉPLACER',action:'ACTION',brake:'FREIN',radio:'RADIO',full:'Plein écran',pause:'Pause',sound:'Son',
+ hBlast:'ACTION : faire sauter la porte du coffre 💥',hApproach:'Approchez-vous de la porte du coffre',hDown:"ACTION : redescendre l'escalier de secours",hUp:"ACTION : grimper l'escalier de secours 🪜",hCar:'ACTION : prendre la voiture 🚗',hRoof:"Le signal vient d'en haut… trouvez un escalier de secours",
+ cs1:'Combo City. Trois heures du matin.',cs2:"Quelqu'un a dérobé les 4 éléments de l'offre COMBO! et les a cachés aux quatre coins de la ville…",cs3:'Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Certains jusque sur les toits.',
+ cs4:'Et vous ? Enfermé dans le coffre-fort de la Banque Centrale.',cs5:'Faites sauter la porte. Semez les flics. Accédez au réseau COMBO!',csTitle:'LE CASSE DU RÉSEAU',skip:'ENTRÉE POUR PASSER ›',
+ radioOff:'📻 RADIO OFF',st0:'Hip-hop de rue',st1:'Rap trap',st2:'Synth des années 80',st3:'Country & bluegrass',busted:'La police vous a coincé.',wasted:'Vous avez pris trop de coups.',bank:'BANQUE CENTRALE',
+ kMove:'Se déplacer · conduire',kAction:'Action : porte, entrer / sortir de voiture, escaliers',kBrake:'Frein à main',kRadio:"Radio (en voiture, jusqu'à OFF)",kFull:'Plein écran',kPause:'Pause',kMute:'Couper le son',
+ mCtrl:"<b>Joystick</b> (côté gauche de l'écran) : marcher / conduire dans la direction<br><b>Bouton jaune</b> : action (porte, voiture, escaliers de secours)<br><b>FREIN</b> : frein à main — dérapages garantis<br><b>📻</b> (en voiture, au-dessus du frein) : changer de radio, jusqu'à RADIO OFF pour la couper",
+ artAlt:"Illustration : un policier à lunettes parle dans sa radio devant sa voiture de patrouille, garée devant un diner à l'enseigne néon COMBO!",or:'ou'},
+es:{presents:'Combo! presenta',chooseVersion:'Elige tu versión',verMobile:'📱 Versión móvil',verDesktop:'🖥️ Versión escritorio',modeKh:'Teclado: D escritorio · M móvil',
+ menuPlay:'Nueva partida',menuStory:'La historia',menuCtrl:'Controles',menuLang:'Idioma',back:'Volver',
+ story1:'Te despiertas encerrado en la cámara acorazada del Banco Central. Los 4 elementos de la oferta <b>COMBO!</b> están repartidos por la ciudad.',
+ story2:'Vuela la puerta, despista a la policía, roba coches, reúne los 4 elementos… y llega a la <b>antena COMBO!</b> para acceder a la red.',
+ retry:'JUGAR DE NUEVO',winTitle:'RED COMBO!',winSub:'ACCESO CONCEDIDO',winTxt:'{els}: todo reunido. Bienvenido a la red <b>COMBO!</b>',resume:'CONTINUAR',
+ joyHint:'desliza<br>para moverte',brakeBtn:'FRENO',sElems:'Elementos COMBO!',sTime:'Tiempo',sCars:'Coches robados',sWanted:'Búsqueda máx.',
+ policeComing:'🚨 ¡Llega la policía!',wantedUp:'BÚSQUEDA AUMENTADA',heliComing:' · ¡Helicóptero en camino!',tanksComing:' · ¡Llegan los tanques!',heliSpawn:'🚁 ¡Helicóptero de policía!',
+ roofs:'¡En los tejados! La poli no te seguirá aquí arriba.',doorBlown:'💥 ¡La puerta ha volado! Escápate con discreción…',findEls:'Encuentra los 4 elementos COMBO! escondidos en la ciudad',
+ carStolen:'¡Coche robado!',army:'🪖 ¡Entra el ejército!',hiddenAlley:'Escondido en el callejón: el helicóptero no te ve',losing:'Despistando a la policía… ({n}★)',lost:'¡Policía despistada! 😎',
+ goAntenna:'¡Corre a la ANTENA COMBO! 📡',locked:'¡Estás encerrado en la cámara acorazada!',fullNA:'Pantalla completa no disponible aquí: usa F11',
+ alertTheft:'🚨 ¡Robo de coche denunciado! Llega la policía',alertElem:'🚨 Alerta: ¡ha desaparecido un elemento COMBO!',alertBump:'🚨 ¡Conducción temeraria denunciada!',destroyed:'¡DESTRUIDO!',
+ signal:'SEÑAL',antennaLbl:'ANTENA',arrest:'⚠ ARRESTO',elemGot:'ELEMENTO  CONSEGUIDO  ·  {n} / 4',
+ move:'MOVERSE',action:'ACCIÓN',brake:'FRENO',radio:'RADIO',full:'Pantalla completa',pause:'Pausa',sound:'Sonido',
+ hBlast:'ACCIÓN: volar la puerta de la cámara 💥',hApproach:'Acércate a la puerta de la cámara',hDown:'ACCIÓN: bajar por la escalera de incendios',hUp:'ACCIÓN: subir por la escalera de incendios 🪜',hCar:'ACCIÓN: coger el coche 🚗',hRoof:'La señal viene de arriba… busca una escalera de incendios',
+ cs1:'Combo City. Las tres de la madrugada.',cs2:'Alguien ha robado los 4 elementos de la oferta COMBO! y los ha escondido por toda la ciudad…',cs3:'Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Algunos incluso en los tejados.',
+ cs4:'¿Y tú? Encerrado en la cámara acorazada del Banco Central.',cs5:'Vuela la puerta. Despista a la poli. Accede a la red COMBO!',csTitle:'EL GOLPE DE LA RED',skip:'INTRO PARA SALTAR ›',
+ radioOff:'📻 RADIO APAGADA',st0:'Hip-hop callejero',st1:'Rap trap',st2:'Synth de los 80',st3:'Country y bluegrass',busted:'La policía te ha acorralado.',wasted:'Has recibido demasiados golpes.',bank:'BANCO CENTRAL',
+ kMove:'Moverse · conducir',kAction:'Acción: puerta, subir / bajar del coche, escaleras',kBrake:'Freno de mano',kRadio:'Radio (en coche, hasta APAGADA)',kFull:'Pantalla completa',kPause:'Pausa',kMute:'Silenciar',
+ mCtrl:'<b>Joystick</b> (lado izquierdo de la pantalla): caminar / conducir en esa dirección<br><b>Botón amarillo</b>: acción (puerta, coche, escaleras de incendios)<br><b>FRENO</b>: freno de mano — derrapes garantizados<br><b>📻</b> (en coche, encima del freno): cambiar de emisora, hasta RADIO APAGADA',
+ artAlt:'Ilustración: un policía con gafas de sol habla por su radio junto a su coche patrulla, aparcado frente a un diner con un neón COMBO!',or:'o'},
+pt:{presents:'Combo! apresenta',chooseVersion:'Escolha a sua versão',verMobile:'📱 Versão móvel',verDesktop:'🖥️ Versão desktop',modeKh:'Teclado: D desktop · M móvel',
+ menuPlay:'Novo jogo',menuStory:'A história',menuCtrl:'Controlos',menuLang:'Idioma',back:'Voltar',
+ story1:'Acorda fechado no cofre do Banco Central. Os 4 elementos da oferta <b>COMBO!</b> foram espalhados pela cidade.',
+ story2:'Rebente a porta, despiste a polícia, roube carros, reúna os 4 elementos… e chegue à <b>antena COMBO!</b> para aceder à rede.',
+ retry:'JOGAR DE NOVO',winTitle:'REDE COMBO!',winSub:'ACESSO DESBLOQUEADO',winTxt:'{els}: está tudo reunido. Bem-vindo à rede <b>COMBO!</b>',resume:'CONTINUAR',
+ joyHint:'deslize<br>para mover',brakeBtn:'TRAVÃO',sElems:'Elementos COMBO!',sTime:'Tempo',sCars:'Carros roubados',sWanted:'Procura máx.',
+ policeComing:'🚨 A polícia vem aí!',wantedUp:'NÍVEL DE PROCURA AUMENTOU',heliComing:' · Helicóptero a caminho!',tanksComing:' · Os tanques vêm aí!',heliSpawn:'🚁 Helicóptero da polícia!',
+ roofs:'Nos telhados! A polícia não o segue até aqui.',doorBlown:'💥 A porta foi pelos ares! Saia com discrição…',findEls:'Encontre os 4 elementos COMBO! escondidos na cidade',
+ carStolen:'Carro roubado!',army:'🪖 O exército entra em ação!',hiddenAlley:'Escondido no beco: o helicóptero não o vê',losing:'A despistar a polícia… ({n}★)',lost:'Polícia despistada! 😎',
+ goAntenna:'Corra para a ANTENA COMBO! 📡',locked:'Está fechado no cofre!',fullNA:'Ecrã inteiro indisponível aqui: use F11',
+ alertTheft:'🚨 Roubo de carro denunciado! A polícia vem aí',alertElem:'🚨 Alerta: desapareceu um elemento COMBO!',alertBump:'🚨 Condução perigosa denunciada!',destroyed:'DESTRUÍDO!',
+ signal:'SINAL',antennaLbl:'ANTENA',arrest:'⚠ DETENÇÃO',elemGot:'ELEMENTO  RECUPERADO  ·  {n} / 4',
+ move:'MOVER',action:'AÇÃO',brake:'TRAVÃO',radio:'RÁDIO',full:'Ecrã inteiro',pause:'Pausa',sound:'Som',
+ hBlast:'AÇÃO: rebentar a porta do cofre 💥',hApproach:'Aproxime-se da porta do cofre',hDown:'AÇÃO: descer a escada de incêndio',hUp:'AÇÃO: subir a escada de incêndio 🪜',hCar:'AÇÃO: pegar no carro 🚗',hRoof:'O sinal vem de cima… encontre uma escada de incêndio',
+ cs1:'Combo City. Três da manhã.',cs2:'Alguém roubou os 4 elementos da oferta COMBO! e escondeu-os por toda a cidade…',cs3:'Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Alguns até nos telhados.',
+ cs4:'E você? Fechado no cofre do Banco Central.',cs5:'Rebente a porta. Despiste a polícia. Aceda à rede COMBO!',csTitle:'O ASSALTO À REDE',skip:'ENTER PARA SALTAR ›',
+ radioOff:'📻 RÁDIO DESLIGADO',st0:'Hip-hop de rua',st1:'Rap trap',st2:'Synth dos anos 80',st3:'Country e bluegrass',busted:'A polícia apanhou-o.',wasted:'Levou demasiados golpes.',bank:'BANCO CENTRAL',
+ kMove:'Mover · conduzir',kAction:'Ação: porta, entrar / sair do carro, escadas',kBrake:'Travão de mão',kRadio:'Rádio (no carro, até DESLIGADO)',kFull:'Ecrã inteiro',kPause:'Pausa',kMute:'Cortar o som',
+ mCtrl:'<b>Joystick</b> (lado esquerdo do ecrã): andar / conduzir nessa direção<br><b>Botão amarelo</b>: ação (porta, carro, escadas de incêndio)<br><b>TRAVÃO</b>: travão de mão — derrapagens garantidas<br><b>📻</b> (no carro, acima do travão): mudar de estação, até RÁDIO DESLIGADO',
+ artAlt:'Ilustração: um polícia de óculos escuros fala ao rádio junto ao carro-patrulha, estacionado em frente a um diner com um néon COMBO!',or:'ou'},
+de:{presents:'Combo! präsentiert',chooseVersion:'Wähle deine Version',verMobile:'📱 Mobile Version',verDesktop:'🖥️ Desktop-Version',modeKh:'Tastatur: D Desktop · M Mobile',
+ menuPlay:'Neues Spiel',menuStory:'Die Geschichte',menuCtrl:'Steuerung',menuLang:'Sprache',back:'Zurück',
+ story1:'Du wachst eingesperrt im Tresorraum der Zentralbank auf. Die 4 Elemente des <b>COMBO!</b>-Angebots wurden in der ganzen Stadt verteilt.',
+ story2:'Spreng die Tür, häng die Polizei ab, klau Autos, sammle die 4 Elemente… und erreiche die <b>COMBO!-Antenne</b>, um ins Netz zu kommen.',
+ retry:'NOCHMAL SPIELEN',winTitle:'COMBO!-NETZ',winSub:'ZUGANG FREIGESCHALTET',winTxt:'{els}: alles beisammen. Willkommen im <b>COMBO!</b>-Netz',resume:'WEITER',
+ joyHint:'wischen<br>zum Bewegen',brakeBtn:'BREMSE',sElems:'COMBO!-Elemente',sTime:'Zeit',sCars:'Geklaute Autos',sWanted:'Max. Fahndungsstufe',
+ policeComing:'🚨 Die Polizei kommt!',wantedUp:'FAHNDUNGSSTUFE ERHÖHT',heliComing:' · Hubschrauber im Anflug!',tanksComing:' · Die Panzer kommen!',heliSpawn:'🚁 Polizeihubschrauber!',
+ roofs:'Auf den Dächern! Hierher folgen dir die Bullen nicht.',doorBlown:'💥 Die Tür ist gesprengt! Verschwinde unauffällig…',findEls:'Finde die 4 COMBO!-Elemente, die in der Stadt versteckt sind',
+ carStolen:'Auto geklaut!',army:'🪖 Die Armee greift ein!',hiddenAlley:'In der Gasse versteckt: der Hubschrauber sieht dich nicht',losing:'Du hängst die Polizei ab… ({n}★)',lost:'Polizei abgehängt! 😎',
+ goAntenna:'Ab zur COMBO!-ANTENNE 📡',locked:'Du bist im Tresorraum eingesperrt!',fullNA:'Vollbild hier nicht verfügbar: nutze F11',
+ alertTheft:'🚨 Autodiebstahl gemeldet! Die Polizei kommt',alertElem:'🚨 Alarm: ein COMBO!-Element ist verschwunden!',alertBump:'🚨 Rücksichtsloses Fahren gemeldet!',destroyed:'ZERSTÖRT!',
+ signal:'SIGNAL',antennaLbl:'ANTENNE',arrest:'⚠ FESTNAHME',elemGot:'ELEMENT  EINGESAMMELT  ·  {n} / 4',
+ move:'BEWEGEN',action:'AKTION',brake:'BREMSE',radio:'RADIO',full:'Vollbild',pause:'Pause',sound:'Ton',
+ hBlast:'AKTION: die Tresortür sprengen 💥',hApproach:'Geh zur Tresortür',hDown:'AKTION: die Feuertreppe hinuntersteigen',hUp:'AKTION: die Feuertreppe hochklettern 🪜',hCar:'AKTION: das Auto nehmen 🚗',hRoof:'Das Signal kommt von oben… finde eine Feuertreppe',
+ cs1:'Combo City. Drei Uhr morgens.',cs2:'Jemand hat die 4 Elemente des COMBO!-Angebots gestohlen und überall in der Stadt versteckt…',cs3:'Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Manche sogar auf den Dächern.',
+ cs4:'Und du? Eingesperrt im Tresorraum der Zentralbank.',cs5:'Spreng die Tür. Häng die Bullen ab. Komm ins COMBO!-Netz.',csTitle:'DER NETZ-COUP',skip:'ENTER ZUM ÜBERSPRINGEN ›',
+ radioOff:'📻 RADIO AUS',st0:'Street-Hip-Hop',st1:'Trap-Rap',st2:'80er-Synth',st3:'Country & Bluegrass',busted:'Die Polizei hat dich gestellt.',wasted:'Du hast zu viel abbekommen.',bank:'ZENTRALBANK',
+ kMove:'Bewegen · fahren',kAction:'Aktion: Tür, ins Auto ein- / aussteigen, Feuertreppen',kBrake:'Handbremse',kRadio:'Radio (im Auto, bis AUS)',kFull:'Vollbild',kPause:'Pause',kMute:'Ton aus',
+ mCtrl:'<b>Joystick</b> (linke Bildschirmseite): in diese Richtung gehen / fahren<br><b>Gelber Knopf</b>: Aktion (Tür, Auto, Feuertreppen)<br><b>BREMSE</b>: Handbremse — Drifts garantiert<br><b>📻</b> (im Auto, über der Bremse): Sender wechseln, bis RADIO AUS',
+ artAlt:'Illustration: ein Polizist mit Sonnenbrille spricht in sein Funkgerät neben seinem Streifenwagen vor einem Diner mit COMBO!-Leuchtreklame',or:'oder'}
+};
+let LANG='en';try{const s0=localStorage.getItem('gtc_lang');if(s0&&I18N[s0])LANG=s0}catch(e){}
+function tr(k,v){let s=(I18N[LANG]&&I18N[LANG][k]);if(s==null)s=I18N.en[k];if(s==null)return k;if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s}
 // ================== CONFIG : les 4 éléments de l'offre COMBO! ==================
 const ELEMENTS=[
   {name:'Premium Inventory', icon:'💎', color:'#ff2d87'},
@@ -235,7 +346,7 @@ function genWorld(){
       for(let y=0;y<7;y++)for(let x=0;x<7;x++)setT(ix+x,iy+y,FLOOR);
       setT(ix+3,iy+3,VAULT);
       const wc='#c2ae7c';
-      addB(ix,iy,7,1,90,wc,{label:'BANQUE CENTRALE'});
+      addB(ix,iy,7,1,90,wc,{label:'bank'});
       addB(ix,iy+6,3,1,90,wc);addB(ix+4,iy+6,3,1,90,wc);
       addB(ix,iy+1,1,5,90,wc);addB(ix+6,iy+1,1,5,90,wc);
       const vc='#5a5f68';
@@ -449,9 +560,9 @@ function civUpdate(c,dt){
 // ---------- niveau de recherche ----------
 function alertPolice(msg){if(!blasted||state!=='play')return;const was=wanted;if(wanted<1){wanted=1;maxWanted=Math.max(maxWanted,1)}escapeT=0;
   const pp=ppos();if(!cars.some(o=>o.kind==='police'&&!o.dead&&Math.hypot(o.x-pp.x,o.y-pp.y)<9*T)){policeSpawnCd=3;spawnPolice('police',true)}
-  if(was<1||msg)say(msg||'🚨 La police arrive !','#ff4d4d',3)}
+  if(was<1||msg)say(msg||tr('policeComing'),'#ff4d4d',3)}
 function setWanted(n){if(n<=wanted)return;wanted=Math.min(5,n);maxWanted=Math.max(maxWanted,wanted);escapeT=0;
-  const extra=wanted===4?' · Hélicoptère en approche !':wanted===5?' · Les tanks arrivent !':'';say('★'.repeat(wanted)+' RECHERCHE AUGMENTÉE'+extra,'#ffd400',3);tone(520,0.25,'square',0.05,780)}
+  const extra=wanted===4?tr('heliComing'):wanted===5?tr('tanksComing'):'';say('★'.repeat(wanted)+' '+tr('wantedUp')+extra,'#ffd400',3);tone(520,0.25,'square',0.05,780)}
 function policeKilled(){policeKills++;setWanted(policeKills>=4?5:policeKills>=2?4:3)}
 function tankUpdate(c,dt){
   policeAI(c,dt);
@@ -475,7 +586,7 @@ function updateShells(dt){
     if(hit){s.dead=true;shellBoom(s)}}
   shells=shells.filter(s=>!s.dead)}
 function spawnHeli(){const p=ppos(),a=rand(0,6.28);helis.push({x:p.x+Math.cos(a)*16*T,y:p.y+Math.sin(a)*16*T,vx:0,vy:0,a:0,rot:0,z:230,orb:rand(0,6.28),sx:p.x,sy:p.y,flee:false});
-  say('🚁 Hélicoptère de police !','#9cf',2.5)}
+  say(tr('heliSpawn'),'#9cf',2.5)}
 function updateHelis(dt){
   const p=ppos();
   for(const h of helis){
@@ -619,7 +730,7 @@ function startClimb(e){const up=!player.roof;let segs=escSegs(e);
 function climbUpdate(dt){const c=player.climb;c.t+=dt;
   while(c.i<c.segs.length&&c.t>=c.segs[c.i].dur){c.t-=c.segs[c.i].dur;c.i++}
   if(c.i>=c.segs.length){const last=c.segs[c.segs.length-1].b;player.x=last.x;player.y=last.y;player.z=last.z;player.climb=null;
-    if(c.up){player.roof={grp:c.e.grp,h:c.e.hgt};if(!player.roofTold){player.roofTold=true;say('Sur les toits ! Les flics ne vous suivront pas ici.','#9cf',3)}}return}
+    if(c.up){player.roof={grp:c.e.grp,h:c.e.hgt};if(!player.roofTold){player.roofTold=true;say(tr('roofs'),'#9cf',3)}}return}
   const g=c.segs[c.i],u=c.t/g.dur;
   player.x=g.a.x+(g.b.x-g.a.x)*u;player.y=g.a.y+(g.b.y-g.a.y)*u;player.z=g.a.z+(g.b.z-g.a.z)*u;
   if(g.m==='ladder')player.a=Math.atan2(-c.e.ny,-c.e.nx);
@@ -637,7 +748,7 @@ function explosion(x,y){
 }
 function confetti(x,y,col){for(let i=0;i<40;i++){const a=rand(0,6.28),s=rand(60,300);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.6,1.3),max:1.3,size:rand(3,6),type:'conf',col:pick([col,'#ffd400','#ff2d87','#fff'])})}}
 function say(t,col,dur){msg={text:t,t:dur||3,col:col||'#ffd400'}}
-function hurt(n){player.hp-=n;flash=0.35;if(player.hp<=0){player.hp=0;gameOver('WASTED','Vous avez pris trop de coups.')}}
+function hurt(n){player.hp-=n;flash=0.35;if(player.hp<=0){player.hp=0;gameOver('WASTED',tr('wasted'))}}
 
 // ================== AUDIO ==================
 let AC=null,muted=false;const A={skidLvl:0,throttle:0};
@@ -817,12 +928,12 @@ function playCountry(bar,s,t,spb,cyc){
   if(cyc%2===0)mPluck(t,ch[CTRY.roll[s%8]]+12,0.3,0.12,{lp:5000,damp:0.98,rev:0.1});
   if(cyc%2===1){const l=CTRY.fid[bar][s];if(l)for(const d of[-6,6])mOsc('sawtooth',mtof(l[0]),t,l[1]*spb,0.028,{a:0.06,rel:0.15,lp:2600,vib:6,det:d,rev:0.4})}
 }
-const STATIONS=[{name:'COMBO! FM',sub:'Hip-hop de rue',col:'#ffd400',bpm:88,swing:0.14,play:playHipHop},
-                {name:'STREET RAP 102',sub:'Rap trap',col:'#ff2d87',bpm:140,swing:0,play:playRap},
-                {name:'FLASH 84',sub:'Synth des années 80',col:'#36d6ff',bpm:116,swing:0,play:play80s},
-                {name:'KICKIN\' COUNTRY',sub:'Country & bluegrass',col:'#e8a33a',bpm:118,swing:0.1,play:playCountry}];
+const STATIONS=[{name:'COMBO! FM',sub:'st0',col:'#ffd400',bpm:88,swing:0.14,play:playHipHop},
+                {name:'STREET RAP 102',sub:'st1',col:'#ff2d87',bpm:140,swing:0,play:playRap},
+                {name:'FLASH 84',sub:'st2',col:'#36d6ff',bpm:116,swing:0,play:play80s},
+                {name:'KICKIN\' COUNTRY',sub:'st3',col:'#e8a33a',bpm:118,swing:0.1,play:playCountry}];
 const mus={station:0,running:false,next:0,step:0,cycle:0,label:{t:0,text:'',sub:'',col:'#fff'}};
-function radioLabel(){const st=STATIONS[mus.station];mus.label=st?{t:2.6,text:'📻 '+st.name,sub:st.sub,col:st.col}:{t:1.8,text:'📻 RADIO OFF',sub:'',col:'#aaa'}}
+function radioLabel(){const st=STATIONS[mus.station];mus.label=st?{t:2.6,text:'📻 '+st.name,sub:tr(st.sub),col:st.col}:{t:1.8,text:tr('radioOff'),sub:'',col:'#aaa'}}
 function cycleStation(){mus.station=mus.station>=STATIONS.length-1?-1:mus.station+1;mus.running=false;mus.step=0;radioLabel()}
 function musicUpdate(){
   const t=AC.currentTime,want=mus.station>=0&&((state==='play'&&player&&player.car&&!player.car.dead)||state==='win'||state==='intro'||state==='cutscene');
@@ -939,8 +1050,8 @@ function doAction(){
       map[Math.floor(vaultDoor.y/T)*MW+Math.floor(vaultDoor.x/T)]=FLOOR;
       explosion(vaultDoor.x+T/2,vaultDoor.y+T/2);hurt(5);
       policeSpawnCd=2;
-      say('💥 La porte a sauté ! Filez discrètement…','#ffd400',4);
-      setTimeout(()=>{if(state==='play')say('Trouvez les 4 éléments COMBO! cachés en ville','#ffd400',4)},4200);
+      say(tr('doorBlown'),'#ffd400',4);
+      setTimeout(()=>{if(state==='play')say(tr('findEls'),'#ffd400',4)},4200);
     }
     return;
   }
@@ -952,8 +1063,8 @@ function doAction(){
   const c=c0;
   if(c){
     if(c.kind==='civ'&&c.driver){const p=spawnPed(c.x-Math.sin(c.a)*26,c.y+Math.cos(c.a)*26);if(p){p.flee=4;p.t=0}
-      say('Voiture volée !','#fff',1.5);carsStolen++;}
-    if(!c.stolen){c.stolen=true;if(c.kind!=='civ')carsStolen++;alertPolice('🚨 Vol de voiture signalé ! La police arrive');}
+      say(tr('carStolen'),'#fff',1.5);carsStolen++;}
+    if(!c.stolen){c.stolen=true;if(c.kind!=='civ')carsStolen++;alertPolice(tr('alertTheft'));}
     c.kind='free';c.driver=false;c.vx=Math.cos(c.a)*c.spd;c.vy=Math.sin(c.a)*c.spd;c.max=360;c.acc=270;
     player.car=c;player.x=c.x;player.y=c.y;doorSound();engineStart();radioLabel();
   }
@@ -1014,7 +1125,7 @@ function update(dt){
     const nPol=[0,1,2,2,3,3][wanted],nTank=wanted>=5?1:0,nHeli=wanted>=4?1:0;
     if(pol.length<nPol&&policeSpawnCd<=0){spawnPolice();policeSpawnCd=wanted>=3?2.4:3.2}
     if(pol.length>nPol)pol[0].flee=true;
-    if(tanks.length<nTank&&policeSpawnCd<=0){spawnPolice('tank');policeSpawnCd=2.5;say('🪖 L\'armée entre en jeu !','#ff4d4d',3)}
+    if(tanks.length<nTank&&policeSpawnCd<=0){spawnPolice('tank');policeSpawnCd=2.5;say(tr('army'),'#ff4d4d',3)}
     if(tanks.length>nTank)tanks[0].flee=true;
     const hl=helis.filter(h=>!h.flee);
     if(hl.length<nHeli)spawnHeli();
@@ -1023,19 +1134,19 @@ function update(dt){
     const inAlley=!player.roof&&!player.climb&&pmx>=4&&pmx<=10&&pmy>=4&&pmy<=10&&tileAt(ptx,pty)===SIDE;
     const onTop=!!player.roof||(!!player.climb&&player.z>20);
     heliBlind=inAlley;
-    if(inAlley&&!hideTold&&wanted>0){hideTold=true;say('Caché dans la ruelle : l\'hélico ne vous voit pas','#9cf',2.5)}
+    if(inAlley&&!hideTold&&wanted>0){hideTold=true;say(tr('hiddenAlley'),'#9cf',2.5)}
     updateHelis(dt);updateShells(dt);
     let seen=false;
     if(!onTop)for(const c of pol.concat(tanks)){if(Math.hypot(c.x-pp.x,c.y-pp.y)<(inAlley?3:8)*T&&los(c.x,c.y,pp.x,pp.y)){seen=true;break}}
     for(const h of helis)if(!h.flee&&!inAlley&&Math.hypot(h.sx-pp.x,h.sy-pp.y)<62)seen=true;
     if(seen&&wanted===1){chaseT+=dt;if(chaseT>=10)setWanted(2)}
     if(seen){escapeT=0;seenT=0}else{if(pol.length)escapeT+=dt*(inAlley||onTop?2.2:1);seenT+=dt}
-    if(wanted>0&&escapeT>8+wanted*2){wanted--;escapeT=0;if(wanted<=1)chaseT=0;say(wanted?'Vous semez la police… ('+wanted+'★)':'Police semée ! 😎','#9cf',2.5)}
+    if(wanted>0&&escapeT>8+wanted*2){wanted--;escapeT=0;if(wanted<=1)chaseT=0;say(wanted?tr('losing',{n:wanted}):tr('lost'),'#9cf',2.5)}
     if(seenT>3&&player.hp<100)player.hp=Math.min(100,player.hp+6*dt);
     const slow=(!player.car||player.car.spd<45)&&!player.roof&&!player.climb;
     const near=pol.some(c=>Math.hypot(c.x-pp.x,c.y-pp.y)<52);
     if(near&&slow)busted+=dt/5;else busted=Math.max(0,busted-dt*1.2);
-    if(busted>=1){gameOver('BUSTED','La police vous a coincé.');return}
+    if(busted>=1){gameOver('BUSTED',tr('busted'));return}
   }
   // pickups
   for(const e of elems){
@@ -1045,8 +1156,8 @@ function update(dt){
       e.got=true;chime();const cp=e.roof!==undefined?proj(e.x,e.y,e.h):[e.x,e.y];confetti(cp[0],cp[1],e.color);
       const n=elems.filter(x=>x.got).length;
       pfx={e,n,t:0};
-      setTimeout(()=>{if(state==='play')alertPolice('🚨 Alerte : un élément COMBO! a disparu !')},2700);
-      if(n===4){goal=true;setTimeout(()=>{if(state==='play')say('Foncez à l\'ANTENNE COMBO! 📡','#ff2d87',5)},2500)}
+      setTimeout(()=>{if(state==='play')alertPolice(tr('alertElem'))},2700);
+      if(n===4){goal=true;setTimeout(()=>{if(state==='play')say(tr('goAntenna'),'#ff2d87',5)},2500)}
     }
   }
   // signal beeps
@@ -1097,10 +1208,10 @@ function collideCars(){
         const imp=-rv;
         const oth=a===player.car?b:b===player.car?a:null;
         if(oth&&oth.kind!=='police'&&oth.kind!=='tank'&&imp>60&&!(oth.bumpT>timeT)){oth.bumpT=timeT+0.8;bumps.push(timeT);bumps=bumps.filter(x=>timeT-x<10);
-          if(bumps.length>=3){bumps=[];alertPolice('🚨 Conduite dangereuse signalée !')}}
+          if(bumps.length>=3){bumps=[];alertPolice(tr('alertBump'))}}
         const pc=(a===player.car&&b.kind==='police')?b:(b===player.car&&a.kind==='police')?a:null;
         if(pc&&imp>60&&pc.hitT<=0&&!pc.dead){pc.hits++;pc.hitT=0.6;pc.flashT=0.25;
-          parts.push({type:'txt',text:pc.hits>=5?'DÉTRUITE !':'💥 '+pc.hits+'/5',x:pc.x,y:pc.y-20,vx:0,vy:-40,life:1.2,max:1.2,size:0});
+          parts.push({type:'txt',text:pc.hits>=5?tr('destroyed'):'💥 '+pc.hits+'/5',x:pc.x,y:pc.y-20,vx:0,vy:-40,life:1.2,max:1.2,size:0});
           if(pc.hits>=5)damageCar(pc,9999)}
         const tk=a.kind==='tank'?a:b.kind==='tank'?b:null;if(tk&&tk.spd>30){damageCar(tk===a?b:a,25)}
         if(imp>100){const dmg=(imp-100)*0.045;damageCar(a,dmg);damageCar(b,dmg);crashSound(imp,a.x,a.y);
@@ -1292,7 +1403,7 @@ function drawBuilding(b,cx,cy){
   }
   for(const d of b.det){const sz=d.s*Math.min(rw,rh),x=rx+d.u*rw,y=ry+d.v*rh;ctx.fillStyle='rgba(0,0,0,.32)';ctx.fillRect(x+3,y+3,sz,sz);ctx.fillStyle=shadeHex(b.col,1.28);ctx.fillRect(x,y,sz,sz);
     ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+sz/2,y+sz/2,sz*0.3,0,7);ctx.stroke()}
-  if(b.label){ctx.fillStyle='#3a2f14';ctx.font=`900 ${Math.min(rh*0.62,22)}px "Arial Black",Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.label,rx+rw/2,ry+rh/2+1)}
+  if(b.label){ctx.fillStyle='#3a2f14';ctx.font=`900 ${Math.min(rh*0.62,22)}px "Arial Black",Impact,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tr(b.label),rx+rw/2,ry+rh/2+1)}
   if(b.antenna){
     const mcx=rx+rw/2,mcy=ry+rh/2,k2=380*PERSP,tx=antenna.cx+(antenna.cx-cx)*k2,ty=antenna.cy+(antenna.cy-cy)*k2;
     ctx.fillStyle='#ff2d87';ctx.font=`900 ${rw*0.22}px Impact,"Arial Black",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('COMBO!',mcx,mcy+rh*0.3);
@@ -1446,7 +1557,7 @@ function drawHUD(){
     ctx.font='17px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';if(e.got)ctx.fillText(e.icon,x,y+7);else otext('?',x,y+7,16,'#6b5f80','center')}
   y+=34;
   const ne=nearestElem();
-  otext(goal?'ANTENNE':'SIGNAL',16,y+2,12,goal?'#ff2d87':'#ccc');
+  otext(goal?tr('antennaLbl'):tr('signal'),16,y+2,12,goal?'#ff2d87':'#ccc');
   if(!goal&&ne){const b=blasted?signalBars(ne.d):0;for(let i=0;i<5;i++){ctx.fillStyle=i<b?(b>=4?'#7dff6a':'#ffd400'):'#3a3340';ctx.fillRect(80+i*12,y+6-(i+1)*3.2,8,(i+1)*3.2)}}
   const mm=Math.floor(timeT/60),ss=Math.floor(timeT%60);otext(`${mm}:${ss<10?'0':''}${ss}`,pw-4,y+2,13,'#fff','right');
   ctx.restore();
@@ -1459,22 +1570,22 @@ function drawHUD(){
   if(mus.label.t>0&&state==='play'){ctx.globalAlpha=Math.min(1,mus.label.t*2);const fs=clamp(W/22,18,32),y=usingTouch?H-205:H-90;
     otext(mus.label.text,W/2,y,fs,mus.label.col,'center');if(mus.label.sub)otext(mus.label.sub,W/2,y+fs*0.85,fs*0.5,'#fff','center');ctx.globalAlpha=1}
   // busted
-  if(busted>0.02){const w=Math.min(260,W*0.6);otext('⚠ ARRESTATION',W/2,H*0.33,18,'#ff4d4d','center');bar(W/2-w/2,H*0.33+14,w,10,busted,'#ff4d4d')}
+  if(busted>0.02){const w=Math.min(260,W*0.6);otext(tr('arrest'),W/2,H*0.33,18,'#ff4d4d','center');bar(W/2-w/2,H*0.33+14,w,10,busted,'#ff4d4d')}
   // hint
-  let hint='';
+  let hint='',hintAct=false;
   if(state==='play'){
-    if(!blasted)hint=Math.hypot(vaultDoor.x+T/2-player.x,vaultDoor.y+T/2-player.y)<80?'ACTION : faire sauter la porte du coffre 💥':'Approchez-vous de la porte du coffre';
+    if(!blasted){if(Math.hypot(vaultDoor.x+T/2-player.x,vaultDoor.y+T/2-player.y)<80){hint=tr('hBlast');hintAct=true}else hint=tr('hApproach')}
     else if(player.car)hint='';
     else if(player.climb)hint='';
-    else if(nearEscape())hint=player.roof?'ACTION : redescendre l\'escalier de secours':'ACTION : grimper l\'escalier de secours 🪜';
-    else if(!player.roof&&nearestEnterable())hint='ACTION : prendre la voiture 🚗';
-    else{const ne=nearestElem();if(ne&&ne.e.roof!==undefined&&!player.roof&&ne.d<10*T)hint='Le signal vient d\'en haut… trouvez un escalier de secours';}
+    else if(nearEscape()){hint=player.roof?tr('hDown'):tr('hUp');hintAct=true}
+    else if(!player.roof&&nearestEnterable()){hint=tr('hCar');hintAct=true}
+    else{const ne=nearestElem();if(ne&&ne.e.roof!==undefined&&!player.roof&&ne.d<10*T)hint=tr('hRoof');}
   }
   {const rv=!!(player.car&&state==='play');if(tRadio.classList.contains('on')!==rv)tRadio.classList.toggle('on',rv)}
   const at=!blasted?'💥':player.car?'🚪':nearEscape()?'🪜':'🚗';if(tAct.textContent!==at)tAct.textContent=at;
   if(isDesk&&state==='play')drawKeyLegend();
 
-  if(hint){if(!usingTouch&&hint.startsWith('ACTION')){keyHint(hint.replace(/^ACTION\s*:\s*/,''),(LEG_R+W)/2,H-clamp(H/13,40,64)*0.5-58)}else (usingTouch?otext:ltext)(hint,usingTouch?W/2:(LEG_R+W)/2,usingTouch?H-150:H-74,usingTouch?clamp(W/40,13,18):clamp(H/22,22,40),'#fff','center')}
+  if(hint){if(!usingTouch&&hintAct){keyHint(hint.replace(/^[^:]{1,14}:\s*/,''),(LEG_R+W)/2,H-clamp(H/13,40,64)*0.5-58)}else (usingTouch?otext:ltext)(hint,usingTouch?W/2:(LEG_R+W)/2,usingTouch?H-150:H-74,usingTouch?clamp(W/40,13,18):clamp(H/22,22,40),'#fff','center')}
   // arrow to antenna
   if(goal&&state==='play'){const pp=ppos(),a=Math.atan2(antenna.cy-pp.y,antenna.cx-pp.x),px=W/2+(pp.x-cam.x)*zoom,py=H/2+(pp.y-cam.y)*zoom;
     ctx.save();ctx.translate(px+Math.cos(a)*70,py+Math.sin(a)*70);ctx.rotate(a);ctx.fillStyle='#ff2d87';ctx.strokeStyle='#000';ctx.lineWidth=3;
@@ -1495,7 +1606,7 @@ function drawPickupFx(){
   ctx.font=`${fs}px "Bowlby One",Impact,sans-serif`;ctx.lineJoin='round';
   ctx.lineWidth=fs*0.2;ctx.strokeStyle='#000';ctx.strokeText(name,0,0);
   ctx.fillStyle=p.e.color;ctx.fillText(name,fs*0.06,fs*0.06);ctx.fillStyle='#fff';ctx.fillText(name,0,0);
-  const sub='É L É M E N T   R É C U P É R É   ·   '+p.n+' / 4';
+  const sub=tr('elemGot',{n:p.n});
   ctx.font=`700 ${Math.max(14,fs*0.28)}px "Barlow Condensed",sans-serif`;ctx.lineWidth=4;ctx.strokeText(sub,0,fs*0.85);ctx.fillStyle='#fff';ctx.fillText(sub,0,fs*0.85);
   ctx.restore();
 }
@@ -1518,14 +1629,14 @@ function drawKeyLegend(){
   ctx.fillStyle='rgba(0,0,0,.5)';rr(x0-10,top-12,3*k+2*g+20+k*0.15+(k*1.25+12)*3+10,yb-top+20,14);ctx.fill();
   const dp=[['↑',x0+k+g,top,'arrowup'],['←',x0,top+k+g,'arrowleft'],['↓',x0+k+g,top+k+g,'arrowdown'],['→',x0+2*(k+g),top+k+g,'arrowright']];
   for(const[l,x,y,key]of dp)keycap(x,y,l,k,{pressed:!!keys[key],fs:0.55});
-  capLabel('SE DÉPLACER',x0+1.5*k+g,yb-k*0.2,k*0.28,'#ddd');
+  capLabel(tr('move'),x0+1.5*k+g,yb-k*0.2,k*0.28,'#ddd');
   // boutons ronds façon manette
   const bx=x0+3*k+2*g+k*0.5,bs=k*1.12,inCar=!!player.car,canAct=state==='play'&&(!blasted||nearEscape()||player.car||(!player.roof&&nearestEnterable())),pulse=0.6+0.4*Math.sin(performance.now()/220);
-  const btns=[['A','ACTION','#ffd400',!!(keys['a']||keys['enter']),canAct?pulse:0,false],['Z','FREIN','#ff2d87',!!(keys['z']||keys[' ']),0,!inCar],['E','RADIO','#36d6ff',!!(keys['e']||keys['r']),0,!inCar]];
+  const btns=[['A',tr('action'),'#ffd400',!!(keys['a']||keys['enter']),canAct?pulse:0,false],['Z',tr('brake'),'#ff2d87',!!(keys['z']||keys[' ']),0,!inCar],['E',tr('radio'),'#36d6ff',!!(keys['e']||keys['r']),0,!inCar]];
   LEG_R=bx+3*(bs+12)+4;
   btns.forEach(([l,t,c,pr,gl,dim],i)=>{const x=bx+i*(bs+12),y=top+k*0.55;keycap(x,y,l,bs,{round:true,col:c,pressed:pr,glow:gl,dim,fs:0.55,ink:'#111'});capLabel(t,x+bs/2,yb-k*0.2,k*0.28,dim?'#888':c)});
   // petites touches système en bas à droite
-  const sh=clamp(H/30,20,28),sys=[['F','Plein écran'],['P','Pause'],['M','Son']];let x=W-14;
+  const sh=clamp(H/30,20,28),sys=[['F',tr('full')],['P',tr('pause')],['M',tr('sound')]];let x=W-14;
   ctx.font=`600 ${Math.round(sh*0.55)}px "Barlow Condensed",sans-serif`;
   for(let i=sys.length-1;i>=0;i--){const[l,t]=sys[i];const tw=ctx.measureText(t).width;x-=tw;ctx.globalAlpha=0.8;ctx.fillStyle='#fff';ctx.textAlign='left';ctx.textBaseline='middle';
     ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.strokeText(t,x,H-14-sh/2);ctx.fillText(t,x,H-14-sh/2);ctx.globalAlpha=1;x-=6+sh;keycap(x,H-14-sh,l,sh,{pressed:!!keys[l.toLowerCase()]});x-=14;
@@ -1554,7 +1665,7 @@ function drawMinimap(){
 // ================== GAME FLOW ==================
 const $=id=>document.getElementById(id);
 function fmtTime(){const m=Math.floor(timeT/60),s=Math.floor(timeT%60);return`${m}:${s<10?'0':''}${s}`}
-function stats(){const n=elems.filter(e=>e.got).length;return`<div class="stat"><span>Éléments COMBO!</span><b>${n}/4</b></div><div class="stat"><span>Temps</span><b>${fmtTime()}</b></div><div class="stat"><span>Voitures volées</span><b>${carsStolen}</b></div><div class="stat"><span>Recherche max</span><b>${'★'.repeat(maxWanted)||'—'}</b></div>`}
+function stats(){const n=elems.filter(e=>e.got).length;return`<div class="stat"><span>${tr('sElems')}</span><b>${n}/4</b></div><div class="stat"><span>${tr('sTime')}</span><b>${fmtTime()}</b></div><div class="stat"><span>${tr('sCars')}</span><b>${carsStolen}</b></div><div class="stat"><span>${tr('sWanted')}</span><b>${'★'.repeat(maxWanted)||'—'}</b></div>`}
 let die={t:0,title:'',shown:false};
 function gameOver(title,sub){if(state!=='play')return;state='dying';die={t:0,title,sub,shown:false};
   cv.style.filter='grayscale(1) contrast(1.15) brightness(.85)';deathSound();
@@ -1575,17 +1686,13 @@ function drawWasted(){const w=document.getElementById('wasted');if(die.t>=0.7&&!
   ctx.lineWidth=fs*0.12;ctx.strokeStyle='#000';ctx.strokeText(die.title,0,fs*0.04);ctx.fillStyle=die.title==='BUSTED'?'#2f6bd6':'#b3121f';ctx.fillText(die.title,0,fs*0.04);
   ctx.restore()}
 function winGame(){state='win';mus.station=Math.max(0,mus.station);confetti(antenna.cx,antenna.cy,'#ff2d87');chime();setTimeout(chime,350);
-  $('winTxt').innerHTML=`${ELEMENTS.map(e=>e.icon+' '+e.name).join(' + ')} : tout est réuni. Bienvenue sur le réseau <b>COMBO!</b>`;
+  $('winTxt').innerHTML=tr('winTxt',{els:ELEMENTS.map(e=>e.icon+' '+e.name).join(' + ')});
   $('winStats').innerHTML=stats();setTimeout(()=>$('win').classList.remove('hidden'),900)}
 function startGame(){audioInit();if(AC&&AC.state==='suspended')AC.resume();
   ['splash','intro','over','win','pause'].forEach(i=>$(i).classList.add('hidden'));cv.style.filter='';die={t:0,title:'',shown:false};$('wasted').classList.remove('on');newGame();startCutscene()}
 // ---------- cinématique d'intro ----------
 const CS_LINES=[
-  {t:1.0,d:4.4,txt:"Combo City. Trois heures du matin."},
-  {t:5.6,d:4.8,txt:"Quelqu'un a dérobé les 4 éléments de l'offre COMBO! et les a cachés aux quatre coins de la ville…"},
-  {t:10.6,d:5.0,txt:"Premium Inventory. Strong Attention. Strong Engagement. Recall Boost. Certains jusque sur les toits."},
-  {t:15.8,d:4.4,txt:"Et vous ? Enfermé dans le coffre-fort de la Banque Centrale."},
-  {t:20.4,d:4.0,txt:"Faites sauter la porte. Semez les flics. Accédez au réseau COMBO!"}];
+  {t:1.0,d:4.4,k:'cs1'},{t:5.6,d:4.8,k:'cs2'},{t:10.6,d:5.0,k:'cs3'},{t:15.8,d:4.4,k:'cs4'},{t:20.4,d:4.0,k:'cs5'}];
 const CS_TITLE=24.6,CS_END=28.6;let cs={t:0,keys:[]};
 function startCutscene(){
   const roofE=elems.find(e=>e.roof!==undefined)||elems[0],e0=elems.find(e=>e!==roofE)||elems[0];
@@ -1602,7 +1709,7 @@ function cutsceneUpdate(dt){
   cam.x=a.x+(b.x-a.x)*e;cam.y=a.y+(b.y-a.y)*e;zoom=baseZoom*(a.z+(b.z-a.z)*e);
 }
 function endCutscene(){if(state!=='cutscene')return;state='play';cam.x=player.x;cam.y=player.y;zoom=baseZoom;joyHint.style.display='';
-  say('Vous êtes enfermé dans le coffre !','#fff',4)}
+  say(tr('locked'),'#fff',4)}
 function wrapText(txt,maxW){const words=txt.split(' '),lines=[];let cur='';for(const w of words){const t2=cur?cur+' '+w:w;if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=w}else cur=t2}if(cur)lines.push(cur);return lines}
 function drawCutscene(){
   const t=cs.t,bk=clamp(Math.min(t/0.9,(CS_END-t)/0.9),0,1),bh=H*0.12*bk;
@@ -1611,11 +1718,11 @@ function drawCutscene(){
   const sm=clamp(W/60,11,14);
   ctx.globalAlpha=bk*0.8;ctx.font=`600 ${sm}px "Barlow Condensed",sans-serif`;ctx.fillStyle='#bbb';ctx.textBaseline='middle';
   ctx.textAlign='left';ctx.fillText('C O M B O   C I T Y   —   0 3 : 0 0',16,bh/2);
-  if(!usingTouch){ctx.textAlign='right';ctx.fillText('ENTRÉE POUR PASSER ›',W-16,bh/2)}ctx.globalAlpha=1;
+  if(!usingTouch){ctx.textAlign='right';ctx.fillText(tr('skip'),W-16,bh/2)}ctx.globalAlpha=1;
   for(const l of CS_LINES){if(t<l.t||t>l.t+l.d)continue;
     const n=Math.floor((t-l.t)*42),fa=clamp((l.t+l.d-t)/0.4,0,1);
     const fs=clamp(W/14,28,54);ctx.font=`700 ${fs}px "Barlow Condensed",sans-serif`;
-    const lines=wrapText(l.txt,W*0.86);let left=n;const shown=[];for(const ln of lines){if(left<=0)break;shown.push(ln.slice(0,left));left-=ln.length+1}
+    const lines=wrapText(tr(l.k),W*0.86);let left=n;const shown=[];for(const ln of lines){if(left<=0)break;shown.push(ln.slice(0,left));left-=ln.length+1}
     ctx.globalAlpha=fa;ctx.textAlign='center';ctx.lineJoin='round';
     ctx.fillStyle=`rgba(0,0,0,${0.35*fa})`;ctx.fillRect(0,bh,W,H-2*bh);ctx.textBaseline='middle';
     const y0=H/2-(lines.length-1)*fs*1.15/2;
@@ -1624,8 +1731,8 @@ function drawCutscene(){
   if(t>CS_TITLE){const u=t-CS_TITLE,a=clamp(Math.min(u/0.6,(CS_END-t)/0.6),0,1),sc=1.08-0.08*clamp(u/(CS_END-CS_TITLE),0,1);
     ctx.fillStyle=`rgba(0,0,0,${0.5*a})`;ctx.fillRect(0,0,W,H);
     ctx.save();ctx.globalAlpha=a;ctx.translate(W/2,H*0.46);ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-    let fs=clamp(W/11,30,76);ctx.font=`${fs}px "Bowlby One",Impact,sans-serif`;const mw=ctx.measureText('LE CASSE DU RÉSEAU').width;if(mw>W*0.9)fs*=W*0.9/mw;
-    ctx.font=`${fs}px "Bowlby One",Impact,sans-serif`;ctx.lineWidth=fs*0.18;ctx.strokeStyle='#000';ctx.strokeText('LE CASSE DU RÉSEAU',0,0);ctx.fillStyle='#fff';ctx.fillText('LE CASSE DU RÉSEAU',0,0);
+    let fs=clamp(W/11,30,76);ctx.font=`${fs}px "Bowlby One",Impact,sans-serif`;const mw=ctx.measureText(tr('csTitle')).width;if(mw>W*0.9)fs*=W*0.9/mw;
+    ctx.font=`${fs}px "Bowlby One",Impact,sans-serif`;ctx.lineWidth=fs*0.18;ctx.strokeStyle='#000';ctx.strokeText(tr('csTitle'),0,0);ctx.fillStyle='#fff';ctx.fillText(tr('csTitle'),0,0);
     ctx.font=`700 ${Math.max(13,fs*0.26)}px "Barlow Condensed",sans-serif`;ctx.fillStyle='#ff2d87';ctx.lineWidth=4;
     ctx.strokeText('G R A N D   T H E F T   C O M B O !',0,-fs*0.85);ctx.fillText('G R A N D   T H E F T   C O M B O !',0,-fs*0.85);ctx.restore()}
 }
@@ -1635,7 +1742,7 @@ function togglePause(){if(state==='play'){state='pause';$('pause').classList.rem
 const splash=$('splash');
 setTimeout(()=>splash.classList.add('show'),150);setTimeout(()=>splash.classList.add('ready'),1900);
 function goFull(){const el=document.documentElement;try{const r=(el.requestFullscreen||el.webkitRequestFullscreen||(()=>Promise.reject())).call(el,{navigationUI:'hide'});
-  if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>say('Plein écran indisponible ici : utilisez F11','#fff',3))}catch(e){}}
+  if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>say(tr('fullNA'),'#fff',3))}catch(e){}}
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}else goFull()}
 function leaveSplash(mode){if(state!=='splash'||!splash.classList.contains('ready'))return;
   isDesk=mode==='desktop';document.body.classList.toggle('desk',isDesk);setTouch(!isDesk);resize();if(isDesk)goFull();
@@ -1645,8 +1752,8 @@ $('mMob').addEventListener('click',()=>leaveSplash('mobile'));$('mDesk').addEven
 (isDesk?$('mDesk'):$('mMob')).classList.add('rec');if(!isDesk)$('modeKh').style.display='none';
 const navBtns=[...document.querySelectorAll('#mnav button')];let sel=0;
 function setSel(i){sel=(i+navBtns.length)%navBtns.length;navBtns.forEach((b,k)=>b.classList.toggle('sel',k===sel))}
-function showPanel(id){$('mnav').classList.toggle('hidden',!!id);['pStory','pCtrl'].forEach(p=>$(p).classList.toggle('hidden',p!==id))}
-function menuAct(a){if(a==='play')startGame();else if(a==='story')showPanel('pStory');else if(a==='ctrl')showPanel('pCtrl');tone(880,0.05,'sine',0.04)}
+function showPanel(id){$('mnav').classList.toggle('hidden',!!id);['pStory','pCtrl','pLang'].forEach(p=>$(p).classList.toggle('hidden',p!==id))}
+function menuAct(a){if(a==='play')startGame();else if(a==='story')showPanel('pStory');else if(a==='ctrl')showPanel('pCtrl');else if(a==='lang')showPanel('pLang');tone(880,0.05,'sine',0.04)}
 navBtns.forEach((b,i)=>{b.addEventListener('pointerenter',()=>setSel(i));b.addEventListener('click',()=>{setSel(i);menuAct(b.dataset.a)})});
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>showPanel(null)));
 function menuKey(k){const panel=$('mnav').classList.contains('hidden');
@@ -1655,12 +1762,18 @@ function menuKey(k){const panel=$('mnav').classList.contains('hidden');
   else if(k==='enter'||k===' '||k==='e')menuAct(navBtns[sel].dataset.a)}$('bRetry').onclick=startGame;$('bAgain').onclick=startGame;$('bResume').onclick=togglePause;
 $('bPause').onclick=togglePause;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause()});
+function applyLang(){document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=tr(el.dataset.i18nHtml)});
+  const im=document.querySelector('.art img');if(im)im.alt=tr('artAlt');
+  $('langList').innerHTML=LANGS.map(l=>`<button data-l="${l.id}" class="${l.id===LANG?'on':''}">${l.flag}&nbsp; ${l.name}</button>`).join('');
+  setCtrlText()}
+function setLang(id){if(!I18N[id])return;LANG=id;try{localStorage.setItem('gtc_lang',id)}catch(e){}applyLang();tone(880,0.05,'sine',0.04)}
+document.getElementById('langList').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)});
+applyLang();
 $('elList').innerHTML=ELEMENTS.map(e=>`<span style="border-color:${e.color}">${e.icon} ${e.name}</span>`).join('');
-function setCtrlText(){$('ctrlTxt').innerHTML=usingTouch?
-  '<b>Joystick</b> (côté gauche de l\'écran) : marcher / conduire dans la direction<br><b>Bouton jaune</b> : action (porte, voiture, escaliers de secours)<br><b>FREIN</b> : frein à main — dérapages garantis<br><b>📻</b> (en voiture, au-dessus du frein) : changer de radio, jusqu\'à RADIO OFF pour la couper'
-  :'<div class="keys"><div><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span><em>Se déplacer · conduire</em></div>'+
-   '<div><span><kbd>A</kbd></span><em>Action : porte, entrer / sortir de voiture, escaliers</em></div><div><span><kbd>Z</kbd></span><em>Frein à main</em></div>'+
-   '<div><span><kbd>E</kbd></span><em>Radio (en voiture, jusqu\'à OFF)</em></div><div><span><kbd>F</kbd></span><em>Plein écran</em></div><div><span><kbd>P</kbd></span><em>Pause</em></div><div><span><kbd>M</kbd></span><em>Couper le son</em></div></div>'}
+function setCtrlText(){const row=(k,t)=>`<div><span>${k}</span><em>${tr(t)}</em></div>`,kb=x=>`<kbd>${x}</kbd>`;
+  $('ctrlTxt').innerHTML=usingTouch?tr('mCtrl'):'<div class="keys">'+row(kb('←')+kb('↑')+kb('↓')+kb('→'),'kMove')+row(kb('A'),'kAction')+row(kb('Z'),'kBrake')+row(kb('E'),'kRadio')+row(kb('F'),'kFull')+row(kb('P'),'kPause')+row(kb('M'),'kMute')+'</div>'}
 setCtrlText();
 
 // intro background

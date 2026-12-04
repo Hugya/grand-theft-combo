@@ -17,6 +17,10 @@ Ouvrez `index.html` dans un navigateur. C'est un seul fichier, sans dépendance 
 
 Pour le publier en ligne : *Settings → Pages → Deploy from branch → main / root*.
 
+## Langues
+
+English (par défaut), Français, Español, Português, Deutsch — menu principal → *Language*. Le choix est mémorisé dans le navigateur.
+
 ## Commandes
 
 Au lancement, choisissez **Version mobile** (commandes tactiles) ou **Version desktop** (clavier, plein écran 16/9).
